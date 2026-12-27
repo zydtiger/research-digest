@@ -50,6 +50,16 @@
                 lib.composeManyExtensions [
                   pyproject-build-systems.overlays.wheel
                   (workspace.mkPyprojectOverlay { sourcePreference = "wheel"; })
+                  (final: prev: {
+                    # pymupdf-layout's Linux wheel links against libmupdf*.so bundled inside pymupdf's package dir.
+                    pymupdf-layout = prev.pymupdf-layout.overrideAttrs (old: {
+                      preFixup =
+                        (old.preFixup or "")
+                        + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+                          addAutoPatchelfSearchPath "${final.pymupdf}/${final.python.sitePackages}/pymupdf"
+                        '';
+                    });
+                  })
                 ]
               );
           inherit (pkgs.callPackage pyproject-nix.build.util { }) mkApplication;
