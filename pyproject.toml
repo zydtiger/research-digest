@@ -1,6 +1,6 @@
 [project]
 name = "research-digest"
-version = "0.1.0"
+version = "0.1.1"
 description = "A weekly research digest that filters with local models before an agent reads the results"
 readme = "README.md"
 license = "MIT"
